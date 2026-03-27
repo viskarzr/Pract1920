@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using Microsoft.EntityFrameworkCore;
+using Pract1920.ModelsBD;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +21,30 @@ namespace Pract1920
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            LoadBDInDataGrid();
+        }
+
+        void LoadBDInDataGrid()
+        {
+            using (BildingCompContext _db = new BildingCompContext()) 
+            {
+                int selectedIndex = dgBild.SelectedIndex;
+                _db.AmountWorks.Load();
+                _db.FinishBildings.Load();
+                dgBild.ItemsSource = _db.Bildings.ToList();
+                if (selectedIndex !=-1)
+                {
+                    if (selectedIndex >= dgBild.Items.Count) selectedIndex = dgBild.Items.Count - 1;
+                    dgBild.SelectedIndex = selectedIndex;
+                    dgBild.ScrollIntoView(dgBild.SelectedItem);
+                }
+
+            }
+            dgBild.Focus();
         }
     }
 }

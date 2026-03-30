@@ -35,6 +35,8 @@ namespace Pract1920
                 int selectedIndex = dgBild.SelectedIndex;
                 _db.AmountWorks.Load();
                 _db.FinishBildings.Load();
+                _db.PricingWorks.Load();
+                _db.TypeWorks.Load();
                 dgBild.ItemsSource = _db.Bildings.ToList();
                 if (selectedIndex !=-1)
                 {
@@ -45,6 +47,12 @@ namespace Pract1920
 
             }
             dgBild.Focus();
+        }
+
+        private void dgBild_SelectedCellsChanged(object sender, SelectedCellsChangedEventArgs e)
+        {
+            if (dgBild.SelectedItem != null) 
+                dgWork.ItemsSource = ((Bilding)dgBild.SelectedItem).AmountWorks.ToList();
         }
     }
 }

@@ -20,5 +20,5 @@ public partial class Bilding
 
     public virtual ICollection<AmountWork> AmountWorks { get; set; } = new List<AmountWork>();
 
-    public virtual ICollection<FinishBilding> FinishBildings { get; set; } = new List<FinishBilding>();
+    public virtual FinishBilding? FinishBilding { get; set; }
 }

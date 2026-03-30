@@ -10,6 +10,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition/>
+            <ColumnDefinition Width="Auto" />
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
@@ -19,7 +20,7 @@
             <RowDefinition/>
             <RowDefinition/>
         </Grid.RowDefinitions>
-        <Menu VerticalAlignment="Top" Grid.ColumnSpan="3">
+        <Menu VerticalAlignment="Top" Grid.ColumnSpan="4">
             <MenuItem Header="Таблица">
                 <MenuItem x:Name="muAdd" Header="Добавить запись"/>
                 <MenuItem x:Name="muEdit" Header="Изменить запись"/>
@@ -28,26 +29,37 @@
             <MenuItem Header="О программе">
                 <MenuItem x:Name="muInfo" Header="Информация"/>
                 <MenuItem x:Name="muExit" Header="Выход"/>
-                <Separator></Separator>
             </MenuItem>
+            <MenuItem>
+                <MenuItem x:Name=""/>
+            </MenuItem>
+            <Separator></Separator>
             <TextBox x:Name="tbFind" Margin="2" Width="200"/>
             <Button x:Name="btnFind" Margin="2" Content="🔍" />
         </Menu>
-        <DataGrid x:Name="dgBild" Grid.ColumnSpan="2" Grid.RowSpan="2" Grid.Row="1" Margin="2" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid x:Name="dgBild" Grid.ColumnSpan="2" Grid.RowSpan="2" Grid.Row="1" Margin="2" AutoGenerateColumns="False" IsReadOnly="True" SelectedCellsChanged="dgBild_SelectedCellsChanged">
             <DataGrid.Columns>
                 <DataGridTextColumn Width="15*" Header="Объект" Binding="{Binding NameBild}" />
                 <DataGridTextColumn Width="15*" Header="Город" Binding="{Binding Locality}"/>
-                <DataGridTextColumn Width="15*" Header="Начало работ" Binding="{Binding DateStart, StringFormat=d}"/>
-                <DataGridTextColumn Width="15*" Header="Окончание" Binding="{Binding Bild.DateFinished, StringFormat=d}"/>
+                <DataGridTextColumn Width="15*" Header="Начало работ" Binding="{Binding DateStart}"/>
+                <DataGridTextColumn Width="15*" Header="Окончание" Binding="{Binding FinishBilding.DateFinished}"/>
             </DataGrid.Columns>
         </DataGrid>
-        <DataGrid x:Name="dgWork" Grid.Column="2" Grid.Row="1" Grid.RowSpan="2" Margin="2" AutoGenerateColumns="False" IsReadOnly="True">
+        <DataGrid x:Name="dgWork" Grid.Column="3" Grid.Row="1" Grid.RowSpan="2" Margin="2" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
                 <DataGridTextColumn Width="15*" Header="Объект" Binding="{Binding Bild.NameBild}"/>
                 <DataGridTextColumn Width="15*" Header="Название работы" Binding="{Binding Work.NameWork}"/>
-                <DataGridTextColumn Width="15*" Header="Объем" Binding="{Binding AmountWork}"/>
+                <DataGridTextColumn Width="15*" Header="Объем" Binding="{Binding AmountWork1}"/>
                 <DataGridTextColumn Width="15*" Header="Цена за ед." Binding="{Binding Work.Price}"/>
             </DataGrid.Columns>
         </DataGrid>
+        <GridSplitter Grid.Column="2" HorizontalAlignment="Center"  Grid.RowSpan="2" Grid.Row="1" Width="5"/>
+        <GroupBox Header="Управление данными" Grid.Row="3">
+            <StackPanel Margin="5" VerticalAlignment="Center">
+                <Button Content="Создать запись" Margin="0,5"/>
+                <Button Content="Изменить запись" Margin="0,5"/>
+                <Button Content="Удалить запись" Margin="0,5"/>
+            </StackPanel>
+        </GroupBox>
     </Grid>
 </Window>

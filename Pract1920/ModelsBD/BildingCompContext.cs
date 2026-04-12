@@ -19,15 +19,19 @@ public partial class BildingCompContext : DbContext
 
     public virtual DbSet<Bilding> Bildings { get; set; }
 
+    public virtual DbSet<CityCount> CityCounts { get; set; }
+
     public virtual DbSet<FinishBilding> FinishBildings { get; set; }
 
     public virtual DbSet<PricingWork> PricingWorks { get; set; }
+
+    public virtual DbSet<TotalWorkPrice> TotalWorkPrices { get; set; }
 
     public virtual DbSet<TypeWork> TypeWorks { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=LAB17-05\\SQLEXPRESS; Database=BildingComp; User=ИСП-31; Password=1234567890; Encrypt=false");
+        => optionsBuilder.UseSqlServer("Server=LAPTOP-8DPHJN5P\\SQLEXPRESS; Database=BildingComp; User=sa; Password=1234567890; Encrypt=false");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -64,6 +68,15 @@ public partial class BildingCompContext : DbContext
             entity.Property(e => e.NameBild).HasMaxLength(50);
         });
 
+        modelBuilder.Entity<CityCount>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("CityCount");
+
+            entity.Property(e => e.Город).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<FinishBilding>(entity =>
         {
             entity.HasKey(e => e.IdFinish);
@@ -96,6 +109,20 @@ public partial class BildingCompContext : DbContext
                 .HasForeignKey(d => d.TypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_PricingWork_TypeWork");
+        });
+
+        modelBuilder.Entity<TotalWorkPrice>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("TotalWorkPrice");
+
+            entity.Property(e => e.ВидРаботы)
+                .HasMaxLength(100)
+                .HasColumnName("Вид работы");
+            entity.Property(e => e.ИтоговаяСтоимость)
+                .HasColumnType("decimal(38, 4)")
+                .HasColumnName("Итоговая Стоимость");
         });
 
         modelBuilder.Entity<TypeWork>(entity =>

@@ -12,7 +12,7 @@ public partial class FinishBilding
 
     public int BildId { get; set; }
 
-    public DateTime? DateFinished { get; set; }
+    public DateTime DateFinished { get; set; }
 
     public virtual Bilding Bild { get; set; } = null!;
 }

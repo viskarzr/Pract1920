@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace Pract1920.ModelsBD;
+namespace Pract1920.ModelsDB;
 
 public partial class BildingCompContext : DbContext
 {
@@ -23,15 +23,23 @@ public partial class BildingCompContext : DbContext
 
     public virtual DbSet<FinishBilding> FinishBildings { get; set; }
 
+    public virtual DbSet<MaxPriceWork> MaxPriceWorks { get; set; }
+
+    public virtual DbSet<MonthsOfBild> MonthsOfBilds { get; set; }
+
+    public virtual DbSet<OneWorkTypeObjectsWith> OneWorkTypeObjectsWiths { get; set; }
+
     public virtual DbSet<PricingWork> PricingWorks { get; set; }
 
     public virtual DbSet<TotalWorkPrice> TotalWorkPrices { get; set; }
 
     public virtual DbSet<TypeWork> TypeWorks { get; set; }
 
+    public virtual DbSet<WorksQuarter> WorksQuarters { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseSqlServer("Server=LAPTOP-8DPHJN5P\\SQLEXPRESS; Database=BildingComp; User=sa; Password=1234567890; Encrypt=false");
+        => optionsBuilder.UseSqlServer("server=LAPTOP-8DPHJN5P\\SQLEXPRESS; Database=BildingComp; user=sa; password=1234567890; Encrypt=false");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -96,6 +104,36 @@ public partial class BildingCompContext : DbContext
                 .HasConstraintName("FK_FinishBilding_Bilding1");
         });
 
+        modelBuilder.Entity<MaxPriceWork>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("MaxPriceWorks");
+
+            entity.Property(e => e.NameWork).HasMaxLength(50);
+            entity.Property(e => e.Price).HasColumnType("decimal(10, 2)");
+        });
+
+        modelBuilder.Entity<MonthsOfBild>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("MonthsOfBild");
+
+            entity.Property(e => e.NameBild).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<OneWorkTypeObjectsWith>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("OneWorkTypeObjectsWith");
+
+            entity.Property(e => e.NameBild).HasMaxLength(50);
+            entity.Property(e => e.NameType).HasMaxLength(100);
+            entity.Property(e => e.NameWork).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<PricingWork>(entity =>
         {
             entity.HasKey(e => e.IdWork);
@@ -133,6 +171,17 @@ public partial class BildingCompContext : DbContext
 
             entity.Property(e => e.NameType).HasMaxLength(100);
             entity.Property(e => e.UnitOf).HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<WorksQuarter>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("WorksQuarter");
+
+            entity.Property(e => e.DateFinished).HasColumnType("datetime");
+            entity.Property(e => e.NameBild).HasMaxLength(50);
+            entity.Property(e => e.NameWork).HasMaxLength(50);
         });
 
         OnModelCreatingPartial(modelBuilder);

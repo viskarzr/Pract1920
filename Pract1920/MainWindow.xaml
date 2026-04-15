@@ -30,7 +30,7 @@
             <Button></Button>
             <Separator></Separator>
             <TextBox x:Name="tbFind" Margin="2" Width="200"/>
-            <Button x:Name="btnFind" Margin="2" Content="🔍" />
+            <Button x:Name="btnFind" Margin="2" Content="🔍" Click="btnFind_Click" />
         </ToolBar> 
         <DataGrid x:Name="dgAmount" Grid.ColumnSpan="5" Grid.RowSpan="3" Grid.Row="1" Margin="2" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
@@ -43,7 +43,7 @@
             </DataGrid.Columns>
         </DataGrid>
         <GroupBox Header="Управление данными" Grid.Row="4" Margin="5">
-            <StackPanel Margin="5" VerticalAlignment="Center">
+            <StackPanel VerticalAlignment="Center">
                 <Button x:Name="btnAdd" Content="Создать запись" Margin="0,5" Click="btnAdd_Click"/>
                 <Button x:Name="btnEdit" Content="Изменить запись" Margin="0,5" Click="btnEdit_Click"/>
                 <Button x:Name="btnDel" Content="Удалить запись" Margin="0,5" Click="btnDel_Click"/>
@@ -59,6 +59,18 @@
             </StackPanel>
         </GroupBox>
         <DataGrid x:Name="dgLinq" Grid.Column="3" Grid.ColumnSpan="2" Grid.Row="4" Grid.RowSpan="3" Margin="5"/>
-        <GroupBox Grid.Column="1" Header="LINQ" Grid.Row="4" Grid.RowSpan="3" Margin="3"/>
+        <GroupBox Grid.Column="1" Header="LINQ" Grid.Row="4" Grid.RowSpan="3" Margin="3">
+            <StackPanel>
+                <Label Content="Pаботы одного вида:"/>
+                <Button x:Name="btnLinq4" Content="Выполнить" Click="btnLinq4_Click"/>
+                <Label Content="Добавление в Окончание Работ:"/>
+                <Label Content="Подсчет количества месяцев:"/>
+                <Button x:Name="btnLinq5" Content="Выполнить" Click="btnLinq5_Click"/>
+                <Label Content="Окончания работ за квартал этого года:"/>
+                <Button x:Name="btnLinq6" Content="Выполнить" Click="btnLinq6_Click"/>
+                <Label Content="Работы с максимальной расценкой"/>
+                <Button x:Name="btnLinq7" Content="Выполнить" Click="btnLinq7_Click"/>
+            </StackPanel>
+        </GroupBox>
     </Grid>
 </Window>

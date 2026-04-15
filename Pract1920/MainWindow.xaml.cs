@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Pract1920.ModelsBD;
+using Pract1920.ModelsDB;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -54,19 +54,10 @@ namespace Pract1920
         {
             using (BildingCompContext _db = new BildingCompContext())
             {
-                var cityStats = _db.Bildings
-                      .GroupBy(b => b.Locality)
-                      .Select(g => new
-                      {
-                          Город = g.Key,
-                          Количество = g.Count()
-                      })
-                      .OrderBy(x => x.Город)
-                      .ToList();
+                var cityStats = _db.CityCounts.ToList();
                 dgLinq.ItemsSource = cityStats;
             }
         }
-
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
             Data.newBilding = null;
@@ -119,25 +110,55 @@ namespace Pract1920
         {
             using (BildingCompContext _db = new BildingCompContext())
             {
-                var workCosts = _db.TypeWorks
-            .Join(_db.PricingWorks,
-                 tw => tw.IdType,
-                 pw => pw.TypeId,
-                (tw, pw) => new { tw, pw })
-            .Join(_db.AmountWorks,
-                 tp => tp.pw.IdWork,
-                 aw => aw.WorkId,
-                 (tp, aw) => new { tp.tw, tp.pw, aw })
-          .GroupBy(x => x.tw.NameType)
-            .Select(g => new
-             {
-                 Наименование_вида_работ = g.Key,
-                Итоговая_стоимость = g.Sum(x => x.aw.AmountWork1 * x.pw.Price)
-             })
-             .OrderBy(x => x.Наименование_вида_работ)
-            .ToList();
-             dgLinq.ItemsSource = workCosts;
+                var totalPrice = _db.TotalWorkPrices.ToList();
+                dgLinq.ItemsSource = totalPrice;
             }
+        }
+
+        private void btnLinq4_Click(object sender, RoutedEventArgs e)
+        {
+            using (BildingCompContext _db = new BildingCompContext())
+            {
+                var oneType = _db.OneWorkTypeObjectsWiths.ToList();
+                dgLinq.ItemsSource = oneType;
+            }
+        }
+
+        private void btnLinq5_Click(object sender, RoutedEventArgs e)
+        {
+            using (BildingCompContext _db = new BildingCompContext())
+            {
+                var countMoth = _db.MonthsOfBilds.ToList();
+                dgLinq.ItemsSource = countMoth;
+            }
+        }
+
+        private void btnLinq6_Click(object sender, RoutedEventArgs e)
+        {
+            using (BildingCompContext _db = new BildingCompContext())
+            {
+                var f = _db.WorksQuarters.ToList();
+                dgLinq.ItemsSource = f;
+            }
+        }
+
+        private void btnLinq7_Click(object sender, RoutedEventArgs e)
+        {
+            using (BildingCompContext _db = new BildingCompContext())
+            {
+                var f = _db.MaxPriceWorks.ToList();
+                dgLinq.ItemsSource = f;
+            }
+        }
+
+        private void btnFind_Click(object sender, RoutedEventArgs e)
+        {
+            List<AmountWork> listItem = (List<AmountWork>)dgAmount.ItemsSource;
+            var filtered = listItem.Where(p => p.Bild.NameBild.Contains(tbFind.Text));
+            var item = filtered.First();
+            dgAmount.SelectedItem = item;
+            dgAmount.ScrollIntoView(item);
+            dgAmount.Focus();
         }
     }
 }

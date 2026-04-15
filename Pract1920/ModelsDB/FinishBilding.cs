@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Pract1920.ModelsBD;
+namespace Pract1920.ModelsDB;
 
 /// <summary>
 /// Окончание работ
